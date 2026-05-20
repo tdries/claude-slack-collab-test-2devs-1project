@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Pong</title>
+  <style>
+    body { margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; background: #222; }
+    canvas { background: #000; }
+    #score { color: #fff; font-family: monospace; font-size: 24px; position: absolute; top: 20px; }
+  </style>
+</head>
+<body>
+  <div id="score">0 - 0</div>
+  <canvas id="game" width="800" height="400"></canvas>
+  <script src="pong.js"></script>
+  <script>
+    const canvas = document.getElementById('game');
+    const ctx = canvas.getContext('2d');
+    const scoreEl = document.getElementById('score');
+    const engine = new PongEngine();
+
+    const keys = {};
+    document.addEventListener('keydown', e => keys[e.key] = true);
+    document.addEventListener('keyup', e => keys[e.key] = false);
+
+    function draw(state) {
+      ctx.fillStyle = '#000';
+      ctx.fillRect(0, 0, 800, 400);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, state.leftPaddle.y, 10, 80);
+      ctx.fillRect(790, state.rightPaddle.y, 10, 80);
+      ctx.fillRect(state.ball.x, state.ball.y, 10, 10);
+      scoreEl.textContent = `${state.score.left} - ${state.score.right}`;
+    }
+
+    function loop() {
+      if (keys['w']) engine.movePaddle('left', -1);
+      if (keys['s']) engine.movePaddle('left', 1);
+      if (keys['ArrowUp']) engine.movePaddle('right', -1);
+      if (keys['ArrowDown']) engine.movePaddle('right', 1);
+      draw(engine.update());
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
